@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Prophecy Awaits...</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --desert-sand: #D4A574;
+            --deep-sand: #8B6F47;
+            --spice-blue: #0047AB;
+            --spice-glow: #4A90E2;
+            --night-sky: #0A0E1A;
+            --golden: #C9A227;
+            --accent-orange: #D97941;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(180deg, var(--night-sky) 0%, #1a1410 50%, #2a1810 100%);
+            color: var(--desert-sand);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated stars background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Floating spice particles */
+        .spice-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .spice-particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--spice-glow);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--spice-glow);
+            animation: float 15s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            25% {
+                transform: translateY(-100px) translateX(50px);
+            }
+            50% {
+                transform: translateY(-200px) translateX(-30px);
+            }
+            75% {
+                transform: translateY(-100px) translateX(30px);
+            }
+        }
+
+        /* Sand dune waves */
+        .sand-dunes {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .dune {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, var(--deep-sand), transparent);
+            clip-path: ellipse(80% 60% at 50% 100%);
+            animation: wave 8s ease-in-out infinite;
+        }
+
+        .dune:nth-child(2) {
+            animation-delay: -2s;
+            opacity: 0.7;
+            clip-path: ellipse(70% 50% at 30% 100%);
+        }
+
+        .dune:nth-child(3) {
+            animation-delay: -4s;
+            opacity: 0.5;
+            clip-path: ellipse(90% 55% at 70% 100%);
+        }
+
+        @keyframes wave {
+            0%, 100% {
+                transform: translateX(-10%) scale(1);
+            }
+            50% {
+                transform: translateX(10%) scale(1.05);
+            }
+        }
+
+        /* Main content */
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .prophecy-text {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--golden);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeIn 2s ease-out forwards;
+            text-shadow: 0 0 20px rgba(201, 162, 39, 0.5);
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 8vw, 5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--desert-sand) 0%, var(--golden) 50%, var(--accent-orange) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease-out 0.5s forwards;
+            line-height: 1.2;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            color: var(--desert-sand);
+            opacity: 0;
+            animation: fadeInUp 1.5s ease-out 1s forwards;
+            font-style: italic;
+        }
+
+        .spice-glow-text {
+            color: var(--spice-glow);
+            text-shadow: 0 0 15px var(--spice-glow);
+            font-weight: 600;
+            font-style: normal;
+        }
+
+        .question-box {
+            background: rgba(10, 14, 26, 0.7);
+            border: 2px solid var(--golden);
+            border-radius: 4px;
+            padding: 2.5rem;
+            max-width: 500px;
+            margin: 2rem auto;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease-out 1.5s forwards;
+            box-shadow: 0 0 40px rgba(201, 162, 39, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(74, 144, 226, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .question-box h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: var(--golden);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .button {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 1rem 3rem;
+            background: linear-gradient(135deg, var(--golden) 0%, var(--accent-orange) 100%);
+            color: var(--night-sky);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(201, 162, 39, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .button-no {
+            background: linear-gradient(135deg, rgba(139, 111, 71, 0.5) 0%, rgba(139, 111, 71, 0.3) 100%);
+            color: var(--desert-sand);
+            font-size: 0.9rem;
+            padding: 0.8rem 2rem;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(201, 162, 39, 0.6);
+        }
+
+        .button-no:hover {
+            box-shadow: 0 8px 30px rgba(139, 111, 71, 0.4);
+        }
+
+        .button:active {
+            transform: translateY(-1px);
+        }
+
+        .hindi-message {
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--desert-sand);
+            font-style: italic;
+            padding: 1rem;
+            background: rgba(74, 144, 226, 0.1);
+            border-radius: 4px;
+            border-left: 3px solid var(--spice-glow);
+        }
+
+        .response {
+            display: none;
+            margin-top: 2rem;
+            font-size: 1.3rem;
+            color: var(--spice-glow);
+            animation: fadeIn 1s ease-out;
+            text-shadow: 0 0 20px var(--spice-glow);
+            position: relative;
+            z-index: 1;
+        }
+
+        .response.show {
+            display: block;
+        }
+
+        .footer-quote {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            opacity: 0.6;
+            font-style: italic;
+            z-index: 10;
+        }
+
+        /* Sandworm silhouette Easter egg */
+        .sandworm {
+            position: fixed;
+            bottom: -200px;
+            right: 10%;
+            width: 150px;
+            height: 300px;
+            background: linear-gradient(to top, var(--deep-sand), transparent);
+            border-radius: 50% 50% 0 0;
+            opacity: 0.3;
+            z-index: 4;
+            animation: wormRise 20s ease-in-out infinite;
+        }
+
+        @keyframes wormRise {
+            0%, 90%, 100% {
+                bottom: -200px;
+            }
+            45% {
+                bottom: -50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Stars -->
+    <div class="stars" id="starsContainer"></div>
+
+    <!-- Spice particles -->
+    <div class="spice-container" id="spiceContainer"></div>
+
+    <!-- Sand dunes -->
+    <div class="sand-dunes">
+        <div class="dune"></div>
+        <div class="dune"></div>
+        <div class="dune"></div>
+    </div>
+
+    <!-- Sandworm Easter egg -->
+    <div class="sandworm"></div>
+
+    <!-- Main content -->
+    <div class="container">
+        <div class="prophecy-text">The Prophecy Speaks</div>
+        
+        <h1>My Beloved</h1>
+        
+        <div class="message">
+            In all the vast desert of time and space,<br>
+            across countless worlds and infinite grains of sand,<br>
+            <span class="spice-glow-text">you are the spice</span> that gives my life meaning.<br>
+            You are my <span class="spice-glow-text">Arrakis</span>, my source of all that is precious.
+        </div>
+
+        <div class="question-box">
+            <h2>Will You Be My Valentine?</h2>
+            <div class="button-group">
+                <button class="button button-yes" onclick="acceptLove()">Yes, I Accept This Destiny</button>
+                <button class="button button-no" onclick="rejectLove()">No</button>
+            </div>
+            <div class="response" id="response">
+                ✨ The prophecy is fulfilled! ✨<br>
+                <div class="hindi-message">
+                    Tum meri zindagi ka sukoon ho,<br>
+                    Aur meri phone battery ka sabse bada nuksaan ho.<br>
+                    Ishq bhi tumse hi hai, gussa bhi tum pe hi nikalta hai,<br>
+                    Par sach bolun… bina tumhare sab kuch thoda boring sa lagta hai.
+                </div>
+            </div>
+            <div class="response" id="rejection">
+                The spice must flow... try again! 😊
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-quote">"The mystery of life isn't a problem to solve, but a reality to experience." — Frank Herbert</div>
+
+    <script>
+        // Generate stars
+        const starsContainer = document.getElementById('starsContainer');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Generate spice particles
+        const spiceContainer = document.getElementById('spiceContainer');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'spice-particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            spiceContainer.appendChild(particle);
+        }
+
+        // Accept button function
+        function acceptLove() {
+            const response = document.getElementById('response');
+            const rejection = document.getElementById('rejection');
+            rejection.classList.remove('show');
+            response.classList.add('show');
+            
+            // Create more spice particles on accept
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'spice-particle';
+                    particle.style.left = '50%';
+                    particle.style.top = '50%';
+                    particle.style.animationDuration = '3s';
+                    spiceContainer.appendChild(particle);
+                }, i * 50);
+            }
+        }
+
+        // Reject button function
+        function rejectLove() {
+            const rejection = document.getElementById('rejection');
+            const response = document.getElementById('response');
+            response.classList.remove('show');
+            rejection.classList.add('show');
+            
+            // Make the No button disappear after clicking
+            setTimeout(() => {
+                const noButton = document.querySelector('.button-no');
+                if (noButton) {
+                    noButton.style.display = 'none';
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
